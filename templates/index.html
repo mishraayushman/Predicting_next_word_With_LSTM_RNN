@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Word Predictor</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0D1117;
+            color: #E6EDF3;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #161B22;
+            padding: 30px;
+            width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #58A6FF;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #30363D;
+            background: #0D1117;
+            color: #E6EDF3;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #8B949E;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-top: 15px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2EA043;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            background: #0D1117;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #30363D;
+            text-align: center;
+            color: #58A6FF;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Next Word Predictor</h2>
+
+    <form method="POST">
+        <input 
+            type="text" 
+            name="text" 
+            placeholder="Enter your text here..."
+            value="{{ input_text if input_text else '' }}"
+            required
+        >
+
+        <button type="submit">Predict Next Word</button>
+    </form>
+
+    {% if predicted_word %}
+        <div class="result-box">
+            Predicted Next Word: <strong>{{ predicted_word }}</strong>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
